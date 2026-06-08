@@ -1,0 +1,13 @@
+# IntelliJ
+.idea/
+
+# Spring Boot
+target/
+
+# React
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.prod
