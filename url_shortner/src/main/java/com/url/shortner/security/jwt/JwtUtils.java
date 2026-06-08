@@ -54,19 +54,31 @@ public class JwtUtils {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }
 
-    public boolean validateToken(String authToken){
+    public boolean validateToken(String authToken) {
+
         try {
-            Jwts.parser().verifyWith((SecretKey) key())
+
+            Jwts.parser()
+                    .verifyWith((SecretKey) key())
                     .build()
                     .parseSignedClaims(authToken);
+
             return true;
+
         } catch (JwtException e) {
-            throw new RuntimeException(e);
+
+            System.out.println("JWT Error: " + e.getMessage());
+
         } catch (IllegalArgumentException e) {
-            throw new RuntimeException(e);
-        } catch (Exception e){
-            throw new RuntimeException(e);
+
+            System.out.println("JWT Claims String is empty");
+
+        } catch (Exception e) {
+
+            System.out.println("JWT Validation Error: " + e.getMessage());
         }
+
+        return false;
     }
 
 }
